@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>TRÒ CHƠI MÊ CUNG</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjMDBjNmZmIiBkPSJNNTEyIDI1NkM1MTIgMTE0LjYgMzk3LjQgMCAyNTYgMFMwIDExNC42IDAgMjU2czExNC42IDI1NiAyNTYgMjU2YzE0MS40IDAgMjU2LTExNC42IDI1Ni0yNTZ6TTI1NiA0OGE0OCA0OCAwIDEgMSAwIDk2IDQ4IDQ4IDAgMSAxIDAtOTZ6TTEyMCAxNTJhNDggNDggMCAxIDEgOTYgMCA0OCA0OCAwIDEgMSAtOTYgMHpNNzYgMjU2YTQ4IDQ4IDAgMSAxIDAgOTYgNDggNDggMCAxIDEgMC05NnpNMTIwIDM2MGE0OCA0OCAwIDEgMSA5NiAwIDQ4IDQ4IDAgMSAxIC05NiAwek0yNTYgNDE2YTQ4IDQ4IDAgMSAxIDAgOTYgNDggNDggMCAxIDEgMC05NnpNMzYwIDM2MGE0OCA0OCAwIDEgMSA5NiAwIDQ4IDQ4IDAgMSAxIC05NiAwek00MzYgMjU2YTQ4IDQ4IDAgMSAxIDAgOTYgNDggNDggMCAxIDEgMC05NnpNMzYwIDE1MmE0OCA0OCAwIDEgMSA5NiAwIDQ4IDQ4IDAgMSAxIC05NiAwek0xNzYgMjU2YzAgNDQuMiAzNS44IDgwIDgwIDgwczgwLTM1LjggODAtODBjMC00NC4yLTM1LjgtODAtODAtODBzLTgwIDM1LjgtODAgODB6Ci8+PC9zdmc+"
+      type="image/svg+xml"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .profile-btn {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        background: linear-gradient(
+          145deg,
+          rgba(0, 198, 255, 0.8),
+          rgba(0, 150, 200, 0.6)
+        );
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 12px;
+        transition: all 0.3s ease;
+      }
+
+      .profile-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 198, 255, 0.4);
+      }
+
+      #profileModal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.8);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+      }
+
+      .profile-box {
+        background: linear-gradient(135deg, #0a0e27, #1a237e);
+        padding: 30px;
+        border-radius: 20px;
+        border: 2px solid #00c6ff;
+        box-shadow: 0 0 30px rgba(0, 198, 255, 0.3);
+        width: 400px;
+        max-width: 90vw;
+        position: relative;
+      }
+
+      .profile-box h2 {
+        color: #00c6ff;
+        text-align: center;
+        margin-bottom: 20px;
+        text-shadow: 0 0 10px rgba(0, 198, 255, 0.5);
+      }
+
+      .form-group {
+        margin-bottom: 15px;
+      }
+
+      .form-group label {
+        display: block;
+        color: #ffffff;
+        margin-bottom: 5px;
+        font-size: 14px;
+      }
+
+      .form-group input,
+      .form-group select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid rgba(0, 198, 255, 0.3);
+        border-radius: 8px;
+        background: rgba(0, 0, 0, 0.3);
+        color: white;
+        font-size: 14px;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: #00c6ff;
+        box-shadow: 0 0 10px rgba(0, 198, 255, 0.3);
+      }
+
+      .save-profile-btn {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(145deg, #00c6ff, #0096c7);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+        margin-top: 10px;
+        transition: all 0.3s ease;
+      }
+
+      .save-profile-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 198, 255, 0.4);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="container">
+      <div class="left-panel">
+        <div class="player-info">
+          <div class="player-avatar" id="playerAvatar" onclick="changeAvatar()">
+            👤
+          </div>
+          <div class="player-name" id="playerNameDisplay">Người chơi</div>
+          <input
+            type="file"
+            id="avatarInput"
+            accept="image/*"
+            style="display: none"
+            onchange="uploadAvatar(event)"
+          />
+          <button class="change-avatar-btn" onclick="changeAvatar()">
+            📷 Đổi ảnh
+          </button>
+          <button class="profile-btn" onclick="openProfile()">
+            ⚙️ Profile
+          </button>
+        </div>
+
+        <div class="nav-bar">
+          <button onclick="window.history.back()" class="back-to-dashboard">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              width="16"
+              height="16"
+              fill="#00c6ff"
+            >
+              <path
+                d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"
+              />
+            </svg>
+            Quay lại
+          </button>
+        </div>
+
+        <div id="info">
+          <p>🕒 <span id="startTime">0.00 giây</span></p>
+          <p>👣 <span id="stepCount">0</span> bước</p>
+          <p>🚫 <span id="deadEnds">0</span> cụt</p>
+          <p>🎯 <span id="shortestPath">0</span> ô</p>
+          <p>📍 Số ô còn lại: <span id="currentCell">0</span></p>
+        </div>
+      </div>
+
+      <div class="main-content">
+        <div class="logo">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 512 512"
+            width="60"
+            height="60"
+          >
+            <path
+              fill="#00c6ff"
+              d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256s114.6 256 256 256c141.4 0 256-114.6 256-256zM256 48a48 48 0 1 1 0 96 48 48 0 1 1 0-96zM120 152a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM76 256a48 48 0 1 1 0 96 48 48 0 1 1 0-96zM120 360a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM256 416a48 48 0 1 1 0 96 48 48 0 1 1 0-96zM360 360a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM436 256a48 48 0 1 1 0 96 48 48 0 1 1 0-96zM360 152a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM176 256c0 44.2 35.8 80 80 80s80-35.8 80-80c0-44.2-35.8-80-80-80s-80 35.8-80 80z"
+            />
+          </svg>
+        </div>
+        <h1>MÊ CUNG NEON</h1>
+        <p>WASD để di chuyển</p>
+
+        <div class="game-settings">
+          <div class="difficulty-selector">
+            <label>🎯 Độ khó:</label>
+            <select id="difficultySelect" onchange="changeDifficulty()">
+              <option value="easy">🟢 Dễ (15x15)</option>
+              <option value="normal" selected>🟡 Bình thường (21x21)</option>
+              <option value="hard">🔴 Khó (25x25)</option>
+            </select>
+          </div>
+
+          <div class="difficulty-selector" style="margin-top: 15px">
+            <label>🎲 Vị trí bắt đầu/kết thúc:</label>
+            <select id="positionSelect" onchange="changePositionMode()">
+              <option value="random" selected>🎲 Ngẫu nhiên</option>
+              <option value="fixed">📌 Cố định</option>
+            </select>
+          </div>
+
+          <div class="difficulty-selector" style="margin-top: 15px">
+            <label>🔥 Độ khó đích đến:</label>
+            <select id="goalDifficultySelect" onchange="changeGoalDifficulty()">
+              <option value="normal" selected>🔵 Bình thường</option>
+              <option value="hard">🔴 Khó (xa hơn)</option>
+              <option value="extreme">⚠️ Cực khó (khó tiếp cận)</option>
+            </select>
+          </div>
+
+          <div class="icon-customizer">
+            <h4>🎨 Tùy chỉnh Icon</h4>
+            <div class="icon-options">
+              <div class="icon-group">
+                <label>Người chơi:</label>
+                <select id="playerIcon" onchange="changePlayerIcon()">
+                  <option value="🚀">🚀 Tên lửa</option>
+                  <option value="🎯">🎯 Mục tiêu</option>
+                  <option value="⚡">⚡ Tia chớp</option>
+                  <option value="🔥">🔥 Lửa</option>
+                  <option value="💎">💎 Kim cương</option>
+                  <option value="🤖">🤖 Robot</option>
+                  <option value="👾">👾 Quái vật</option>
+                  <option value="🎮">🎮 Game</option>
+                </select>
+              </div>
+              <div class="icon-group">
+                <label>Tường:</label>
+                <select id="wallIcon" onchange="changeWallIcon()">
+                  <option value="🧱">🧱 Gạch</option>
+                  <option value="🌲">🌲 Cây</option>
+                  <option value="⛰️">⛰️ Núi</option>
+                  <option value="🗿">🗿 Đá</option>
+                  <option value="🏢">🏢 Tòa nhà</option>
+                  <option value="⬛">⬛ Đen</option>
+                  <option value="🟫">🟫 Nâu</option>
+                </select>
+              </div>
+              <div class="icon-group">
+                <label>Đích đến:</label>
+                <select id="goalIcon" onchange="changeGoalIcon()">
+                  <option value="🏆">🏆 Cúp</option>
+                  <option value="💰">💰 Vàng</option>
+                  <option value="🎁">🎁 Quà</option>
+                  <option value="👑">👑 Vương miện</option>
+                  <option value="🌟">🌟 Ngôi sao</option>
+                  <option value="🎖️">🎖️ Huy chương</option>
+                  <option value="💍">💍 Nhẫn</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-controls">
+          <button id="hintButton" onclick="showHint()">💡 Gợi ý</button>
+          <button id="autoButton" onclick="autoSolve()">🤖 AI Giải</button>
+          <button id="restartButton" onclick="restartGame()">
+            🔁 Chơi lại
+          </button>
+          <button id="resetButton" onclick="resetLeaderboard()">
+            🗑️ Reset
+          </button>
+        </div>
+
+        <div class="ai-analysis">
+          <div class="analysis-header">
+            <h4>🧠 Phân tích thông minh</h4>
+            <div class="thinking-indicator" id="thinkingIndicator">🤔</div>
+          </div>
+          <p id="aiThinking">Sẵn sàng phân tích...</p>
+          <div class="path-legend">
+            <div class="legend-item">
+              <span class="legend-dot correct-path"></span>
+              <span>Đường đúng</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot wrong-path"></span>
+              <span>Đường sai</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot hint-path"></span>
+              <span>Gợi ý</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="maze"></div>
+      </div>
+
+      <div class="right-panel">
+        <div id="leaderboard">
+          <h3>🏆 Bảng xếp hạng</h3>
+          <ul id="rankings"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="winOverlay">
+      <div class="message-box">
+        <button class="close-btn" onclick="closeWinOverlay()">❌</button>
+        <h2>🎉 Đích rồi!</h2>
+        <p>⏱️ Thời gian: <span id="finalTime"></span> giây</p>
+        <button class="play-again" onclick="restartGame()">Chơi lại</button>
+      </div>
+    </div>
+
+    <div id="profileModal" style="display: none">
+      <div class="profile-box">
+        <button class="close-btn" onclick="closeProfile()">❌</button>
+        <h2>👤 Thông tin cá nhân</h2>
+        <div class="profile-form">
+          <div class="form-group">
+            <label>Tên hiển thị:</label>
+            <input
+              type="text"
+              id="profileName"
+              placeholder="Nhập tên của bạn"
+            />
+          </div>
+          <div class="form-group">
+            <label>Email:</label>
+            <input
+              type="email"
+              id="profileEmail"
+              placeholder="email@example.com"
+            />
+          </div>
+          <div class="form-group">
+            <label>Tuổi:</label>
+            <input
+              type="number"
+              id="profileAge"
+              placeholder="18"
+              min="1"
+              max="100"
+            />
+          </div>
+          <div class="form-group">
+            <label>Giới tính:</label>
+            <select id="profileGender">
+              <option value="">Chọn giới tính</option>
+              <option value="Nam">Nam</option>
+              <option value="Nữ">Nữ</option>
+              <option value="Khác">Khác</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Thành phố:</label>
+            <input type="text" id="profileCity" placeholder="Hà Nội" />
+          </div>
+          <button class="save-profile-btn" onclick="saveProfile()">
+            💾 Lưu thông tin
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      window.addEventListener("DOMContentLoaded", function () {
+        // Xóa tất cả dữ liệu admin và user cũ
+        localStorage.removeItem("maze_users");
+        localStorage.removeItem("users");
+        localStorage.removeItem("currentUser");
+        localStorage.removeItem("adminData");
+        localStorage.removeItem("userAccounts");
+        localStorage.removeItem("maze_highscores");
+
+        // Xóa tất cả key có chứa admin
+        Object.keys(localStorage).forEach((key) => {
+          if (
+            key.toLowerCase().includes("admin") ||
+            key.toLowerCase().includes("user")
+          ) {
+            localStorage.removeItem(key);
+          }
+        });
+
+        loadProfile();
+      });
+
+      function openProfile() {
+        document.getElementById("profileModal").style.display = "flex";
+        loadProfileData();
+      }
+
+      function closeProfile() {
+        document.getElementById("profileModal").style.display = "none";
+      }
+
+      function loadProfile() {
+        const profile = JSON.parse(
+          localStorage.getItem("playerProfile") || "{}"
+        );
+        if (profile.name) {
+          document.getElementById("playerNameDisplay").textContent =
+            profile.name;
+        }
+      }
+
+      function loadProfileData() {
+        const profile = JSON.parse(
+          localStorage.getItem("playerProfile") || "{}"
+        );
+        document.getElementById("profileName").value = profile.name || "";
+        document.getElementById("profileEmail").value = profile.email || "";
+        document.getElementById("profileAge").value = profile.age || "";
+        document.getElementById("profileGender").value = profile.gender || "";
+        document.getElementById("profileCity").value = profile.city || "";
+      }
+
+      function saveProfile() {
+        const profile = {
+          name: document.getElementById("profileName").value || "Người chơi",
+          email: document.getElementById("profileEmail").value,
+          age: document.getElementById("profileAge").value,
+          gender: document.getElementById("profileGender").value,
+          city: document.getElementById("profileCity").value,
+        };
+
+        localStorage.setItem("playerProfile", JSON.stringify(profile));
+        document.getElementById("playerNameDisplay").textContent = profile.name;
+        closeProfile();
+        alert("✅ Đã lưu thông tin thành công!");
+      }
+    </script>
+  </body>
+</html>
